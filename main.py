@@ -36,42 +36,64 @@ df.sort_index(inplace=True)
 # ------------------------
 # Step 2: Plot Candlestick + Volume
 # ------------------------
-df_plot = df.tail(500).iloc[::2] #Last 500 rows
-fig = go.Figure()
+# df_plot = df.tail(500).iloc[::2] #Last 500 rows
+# fig = go.Figure()
 
-# Candlestick chart
-fig.add_trace(go.Candlestick(
-    x=df.index,
-    open=df['Open'],
-    high=df['High'],
-    low=df['Low'],
-    close=df['Close'],
-    name="Price"
-))
+# # Candlestick chart
+# fig.add_trace(go.Candlestick(
+#     x=df.index,
+#     open=df['Open'],
+#     high=df['High'],
+#     low=df['Low'],
+#     close=df['Close'],
+#     name="Price"
+# ))
 
-# Volume chart
-fig.add_trace(go.Bar(
-    x=df.index,
-    y=df['Volume'],
-    name="Volume",
-    yaxis="y2",
-    opacity=0.3
-))
+# # Volume chart
+# fig.add_trace(go.Bar(
+#     x=df.index,
+#     y=df['Volume'],
+#     name="Volume",
+#     yaxis="y2",
+#     opacity=0.3
+# ))
 
-# Layout settings
-fig.update_layout(
-    title="Gold (XAU/USD) Candlestick Chart with Volume",
-    xaxis_title="Date",
-    yaxis_title="Price",
-    yaxis2=dict(
-        title="Volume",
-        overlaying="y",
-        side="right",
-        showgrid=False,
-        position=1
-    ),
-    xaxis_rangeslider_visible=False
-)
+# # Layout settings
+# fig.update_layout(
+#     title="Gold (XAU/USD) Candlestick Chart with Volume",
+#     xaxis_title="Date",
+#     yaxis_title="Price",
+#     yaxis2=dict(
+#         title="Volume",
+#         overlaying="y",
+#         side="right",
+#         showgrid=False,
+#         position=1
+#     ),
+#     xaxis_rangeslider_visible=False
+# )
 
-# Show the chart
-fig.show()
+# # Show the chart
+# fig.show()
+
+
+# df.reset_index(inplace=True)
+
+# df_export = df[['Date','Open','High','Low','Close','Volume']].copy()
+
+# # Rename columns to match TradingView format
+# df_export.rename(columns={
+#     'Date': 'time',
+#     'Open': 'open',
+#     'High': 'high',
+#     'Low': 'low',
+#     'Close': 'close',
+#     'Volume': 'volume'
+# }, inplace=True)
+
+# # Convert date to string YYYY-MM-DD
+# df_export['time'] = df_export['time'].dt.strftime('%Y-%m-%d')
+
+# df_export.to_json("gold_cleaned.json", orient="records")
+
+# print("TradingView-ready JSON created.")

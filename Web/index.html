@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Gold Chart</title>
+  <script src="https://unpkg.com/lightweight-charts/dist/lightweight-charts.standalone.production.js"></script>
+  <style>
+    body { margin: 0; }
+    #chart { width: 100%; height: 600px; }
+  </style>
+</head>
+<body>
+
+<div id="chart"></div>
+
+<script>
+const chart = LightweightCharts.createChart(document.getElementById('chart'), {
+    width: window.innerWidth,
+    height: 600,
+});
+
+const candleSeries = chart.addSeries(
+    LightweightCharts.CandlestickSeries
+);
+
+fetch('gold_cleaned.json')
+  .then(res => res.json())
+  .then(data => {
+    
+      const formatted = data.map(d => {
+    // create date object first
+    const date = new Date(d.time);
+
+    // return the properly formatted candle
+    return {
+        time: {
+            year: date.getUTCFullYear(),
+            month: date.getUTCMonth() + 1,  // JS months are 0-indexed
+            day: date.getUTCDate()
+        },
+        open: d.open,
+        high: d.high,
+        low: d.low,
+        close: d.close
+    };
+});
+
+candleSeries.setData(formatted);
+  })
+  .catch(err => console.error('Error loading data:', err));
+
+</script>
+
+</body>
+</html>
